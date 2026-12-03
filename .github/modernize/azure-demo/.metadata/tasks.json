@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Plan de despliegue de FactNode como demo didáctica en Azure; no ejecutar sin las aprobaciones indicadas en plan.md.",
+  "tasks": [
+    {
+      "type": "setupBaseline",
+      "id": "001-setupBaseline",
+      "description": "Registrar el estado actual y los resultados de CI antes de preparar el despliegue.",
+      "reason": "La demo debe construirse desde una revisión limpia y verificable.",
+      "requirements": "Identificar el commit de origen, confirmar que no haya cambios locales pendientes y ejecutar la suite de CI aplicable a Laravel, Angular, Python, OpenAPI y seguridad. Registrar resultados y hallazgos de SECURITY-EXCEPTIONS.md. No incluir secretos ni datos personales en el baseline.",
+      "snapshotFolder": ".",
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "false",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "infrastructure",
+      "id": "002-infrastructure",
+      "description": "Definir infraestructura repetible para alojar la demo pequeña de FactNode.",
+      "reason": "La aplicación requiere cómputo para API y workers, persistencia y servicios de soporte.",
+      "requirements": "Diseñar infraestructura Bicep para Azure Container Apps, PostgreSQL Flexible Server, almacenamiento persistente de capturas, Container Registry, Key Vault, Log Analytics y el hosting de Angular acordado. Elegir región/SKUs solo tras revisar disponibilidad, cuotas y costo estimado con el crédito del usuario. No aprovisionar recursos hasta que el usuario apruebe costo, región y revisión de infraestructura. No registrar secretos, connection strings ni IDs de suscripción.",
+      "iacType": "bicep",
+      "provision": true,
+      "skills": [
+        {
+          "name": "infrastructure-bicep-generation",
+          "location": "builtin"
+        }
+      ]
+    },
+    {
+      "type": "transform",
+      "id": "003-transform-deployment-readiness",
+      "description": "Preparar la aplicación para ejecutarse de forma segura y observable en Azure.",
+      "reason": "La configuración actual está orientada al desarrollo local y no incluye una imagen productiva completa para Laravel.",
+      "requirements": "Preparar imágenes de producción para Laravel y Angular; conservar los Dockerfiles existentes de OCR y BERT; configurar health checks, configuración externa, HTTPS, APP_DEBUG=false, APP_KEY, trusted proxies explícitos, CORS/orígenes y Google OAuth. Cambiar el uso de conexiones Redis fijadas en jobs para que la cola sea configurable y evaluar database queue/cache sobre PostgreSQL para esta demo, preservando reintentos, batches y failed jobs. Añadir almacenamiento persistente para archivos y revisar consumo, tamaño y arranque de OCR/BERT. Mantener proveedores externos falsos/deshabilitados en CI. Actualizar documentación y pruebas relacionadas.",
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "integrationTest",
+      "id": "004-integrationTest",
+      "description": "Build integration tests for migrated Azure services and run post-migration verification",
+      "reason": "Verificar el comportamiento de la demo desplegada, evitando llamadas reales y costos de proveedores externos durante CI.",
+      "requirements": "Usar una estrategia mixta: validar contra los recursos Azure aprobados y desplegados cuando corresponda, y simular Gemini, OpenAI, Google Fact Check, Tavily y otros proveedores externos. Probar migraciones, autenticación, CORS, persistencia de archivos, cola, reintentos, jobs fallidos, batches, OCR y BERT. Ejecutar smoke tests de la URL de demo y confirmar el flujo para 1–2 usuarios sin prometer disponibilidad de producción.",
+      "dependencies": [
+        "001-setupBaseline",
+        "002-infrastructure",
+        "003-transform-deployment-readiness"
+      ]
+    },
+    {
+      "type": "security",
+      "id": "005-security-cve-remediation",
+      "description": "Revisar vulnerabilidades y excepciones de seguridad antes de exponer la demo.",
+      "reason": "El proyecto registra excepciones temporales de dependencias ML y hallazgos históricos de credenciales.",
+      "requirements": "Analizar dependencias PHP, JavaScript y Python; revisar las excepciones de Transformers documentadas en SECURITY-EXCEPTIONS.md y su compatibilidad con BERT. Confirmar revocación/rotación de credenciales históricas antes de despliegue; no copiar ni imprimir secretos. Corregir hallazgos viables o documentar riesgos y obtener aceptación expresa antes de continuar.",
+      "dependencies": [
+        "003-transform-deployment-readiness",
+        "004-integrationTest"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "false",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "deployment",
+      "id": "006-deployment-azure-container-apps",
+      "description": "Publicar FactNode como una demo accesible por web y ejecutar una validación controlada.",
+      "reason": "El objetivo acordado es aprender el despliegue de una aplicación multicapa y compartir una URL demostrativa.",
+      "requirements": "Desplegar API y worker Laravel, OCR y BERT en Azure Container Apps y el frontend Angular en el hosting Azure aprobado. Configurar PostgreSQL, almacenamiento persistente, secretos y dominio/orígenes. Ejecutar migraciones y smoke tests; medir consumo y revisar Cost Management. Antes de crear recursos o publicar, exigir aprobación expresa del usuario sobre región, SKUs y costo estimado. Usar GitHub Actions con autenticación federada cuando sea viable; no almacenar publish profiles, claves ni connection strings en el repositorio. Documentar rollback, apagado y eliminación de recursos.",
+      "targetAzureService": "Azure Container Apps y Azure Static Web Apps",
+      "resourceStatus": "Crear recursos nuevos únicamente después de aprobación explícita del usuario",
+      "deploymentTool": "bicep",
+      "skills": [
+        {
+          "name": "azcli-containerapp-deploy",
+          "location": "builtin"
+        }
+      ],
+      "dependencies": [
+        "002-infrastructure",
+        "003-transform-deployment-readiness",
+        "004-integrationTest",
+        "005-security-cve-remediation"
+      ]
+    }
+  ],
+  "metadata": {
+    "planName": "FactNode Azure Demo",
+    "projectName": "FactNode",
+    "language": "PHP",
+    "createdAt": "2026-10-25T04:20:00Z",
+    "version": "1.0"
+  }
+}

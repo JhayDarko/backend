@@ -180,9 +180,7 @@ final class SafeUrlFetcher
                             );
                         }
                     },
-                    'curl' => [
-                        ...$curlOptions,
-                    ],
+                    'curl' => $curlOptions,
                 ])
                 ->withHeaders([
                     'User-Agent' => 'FactNode/1.0',

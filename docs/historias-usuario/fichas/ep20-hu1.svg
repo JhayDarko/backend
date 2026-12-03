@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+<title id="title">EP20-HU1 — Consultar perfil de una fuente</title>
+<desc id="desc">Evidencia de código y estimación Fibonacci propuesta para esta historia de usuario.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#172943"/></linearGradient><linearGradient id="accent"><stop stop-color="#54d6bd"/><stop offset="1" stop-color="#7aa7ff"/></linearGradient></defs>
+<rect width="1600" height="920" rx="28" fill="url(#bg)"/>
+<rect x="38" y="34" width="1524" height="7" rx="4" fill="url(#accent)"/>
+<text x="62" y="91" class="eyebrow">FACTNODE  /  DOSSIER DE HISTORIAS DE USUARIO</text>
+<text x="62" y="143" class="id">EP20-HU1</text>
+<text x="62" y="187" class="title">Consultar perfil de una fuente</text>
+<text x="62" y="223" class="meta">ÉPICA EP20  ·  Estimación relativa en puntos Fibonacci</text>
+<rect x="52" y="250" width="1030" height="560" rx="18" fill="#101b2c" stroke="#30435d"/>
+<text x="78" y="291" class="section">EVIDENCIA DE IMPLEMENTACIÓN</text>
+<text x="78" y="322" class="file">app/Services/Source/SourceProfileService.php  ·  L8–L19</text>
+<line x1="78" y1="339" x2="1055" y2="339" stroke="#30435d"/>
+<text x="76" y="376" class="line">   8</text><text x="138" y="376" class="code">use Illuminate\Support\Facades\DB;</text><text x="76" y="407" class="line">   9</text><text x="138" y="407" class="code"></text><text x="76" y="438" class="line">  10</text><text x="138" y="438" class="code">/** Historical credibility of a publisher, computed from the analyses this system has produced. */</text><text x="76" y="469" class="line">  11</text><text x="138" y="469" class="code">final class SourceProfileService</text><text x="76" y="500" class="line">  12</text><text x="138" y="500" class="code">{</text><text x="76" y="531" class="line">  13</text><text x="138" y="531" class="code">    /** Weight of the prior (a &quot;virtual&quot; number of analyses) so few samples don&#x27;t swing the score. */</text><text x="76" y="562" class="line">  14</text><text x="138" y="562" class="code">    private const PRIOR_WEIGHT = 5;</text><text x="76" y="593" class="line">  15</text><text x="138" y="593" class="code"></text><text x="76" y="624" class="line">  16</text><text x="138" y="624" class="code">    /** @return array&lt;string, mixed&gt; */</text><text x="76" y="655" class="line">  17</text><text x="138" y="655" class="code">    public function profile(Source $source): array</text><text x="76" y="686" class="line">  18</text><text x="138" y="686" class="code">    {</text><text x="76" y="717" class="line">  19</text><text x="138" y="717" class="code">        $base = Analysis::query()</text>
+<rect x="1104" y="250" width="444" height="560" rx="18" fill="#101b2c" stroke="#30435d"/>
+<text x="1132" y="291" class="section">PLANNING POKER</text>
+<text x="1132" y="324" class="meta">Secuencia permitida: 1 · 2 · 3 · 5 · 8 · 13</text>
+<rect x="1132" y="352" width="388" height="94" rx="12" fill="#19283c"/>
+<text x="1153" y="386" class="voter">Jhojander</text><text x="1485" y="411" text-anchor="end" class="vote">5</text>
+<text x="1153" y="433" class="small">voto estimado · puntos</text>
+<rect x="1132" y="462" width="388" height="94" rx="12" fill="#19283c"/>
+<text x="1153" y="496" class="voter">Daniel</text><text x="1485" y="521" text-anchor="end" class="vote">5</text>
+<text x="1153" y="543" class="small">voto estimado · puntos</text>
+<rect x="1132" y="578" width="388" height="106" rx="12" fill="#163a3c" stroke="#54d6bd"/>
+<text x="1153" y="615" class="small">CONSENSO PROPUESTO</text>
+<text x="1485" y="657" text-anchor="end" class="vote consensus">5</text>
+<text x="1132" y="724" class="small">Propuesta documental; no son votos reales.</text>
+<text x="1132" y="750" class="small">Se aplica la regla de consenso descrita</text>
+<text x="1132" y="776" class="small">en el índice de documentación.</text>
+<rect x="52" y="830" width="1496" height="58" rx="12" fill="#101b2c"/>
+<text x="76" y="855" class="foothead">HISTORIA</text><text x="196" y="855" class="foot">Como usuario autenticado.</text>
+<text x="76" y="878" class="foothead">OBJETIVO</text><text x="196" y="878" class="foot">consultar el perfil histórico disponible de una fuente. → contextualizar el medio que publica una noticia.</text>
+<style>
+.eyebrow{font:600 16px Arial,sans-serif;letter-spacing:2px;fill:#8fa4bf}.id{font:700 29px Arial,sans-serif;fill:#54d6bd}.title{font:700 29px Arial,sans-serif;fill:#f2f6fc}.meta{font:16px Arial,sans-serif;fill:#9db0c8}.section{font:700 18px Arial,sans-serif;letter-spacing:1px;fill:#deebfa}.file{font:15px Consolas,monospace;fill:#74dbc7}.line{font:14px Consolas,monospace;fill:#627891}.code{font:15px Consolas,monospace;fill:#e2ebf5}.voter{font:700 20px Arial,sans-serif;fill:#e2ebf5}.vote{font:700 35px Arial,sans-serif;fill:#70dfca}.consensus{fill:#9ce7a8}.small{font:14px Arial,sans-serif;fill:#9db0c8}.foothead{font:700 12px Arial,sans-serif;letter-spacing:1px;fill:#54d6bd}.foot{font:13px Arial,sans-serif;fill:#c4d2e3}
+</style></svg>
